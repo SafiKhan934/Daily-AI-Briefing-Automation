@@ -10,9 +10,10 @@ The objective is to reduce repetitive manual checking across multiple applicatio
 
 ## Project Demonstration
 
-Watch the 2-minute video demonstration of the Daily AI Briefing Automation:
+Watch the 3 to 4 minutes video demonstration of the Daily AI Briefing Automation:
 
 [**Watch the Project Demonstration on YouTube**](https://youtu.be/mMQBsXZL-9I)
+ (NOTE: Execution starts at 2:55)
 
 The demonstration covers the workflow architecture, data collection, email filtering, JavaScript processing, AI-powered summarization, final briefing generation, and email delivery.
 
@@ -24,7 +25,7 @@ People often need to check multiple applications every day to stay updated on th
 
 This project automates that process by integrating three Google services into one workflow.
 
-The automation runs daily at **8:45 AM (Asia/Karachi)** and performs the following operations:
+The workflow is configured to run daily at 8:45 AM (Asia/Karachi) once activated in n8n, and performs the following operations:
 
 1. Retrieves upcoming events from Google Calendar.
 2. Retrieves emails from Gmail.
