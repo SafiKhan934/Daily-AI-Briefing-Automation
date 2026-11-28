@@ -139,7 +139,7 @@
         -160
       ],
       "id": "7d2d97d0-e722-4e15-9b6e-dd460971c183",
-      "name": "Fetch Taaks",
+      "name": "Fetch Tasks",
       "executeOnce": false,
       "retryOnFail": true
     },
@@ -446,7 +446,7 @@
         ]
       ]
     },
-    "Fetch Taaks": {
+    "Fetch Tasks": {
       "main": [
         [
           {
@@ -570,7 +570,7 @@
             "index": 0
           },
           {
-            "node": "Fetch Taaks",
+            "node": "Fetch Tasks",
             "type": "main",
             "index": 0
           }
