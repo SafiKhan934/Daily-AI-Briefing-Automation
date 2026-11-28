@@ -139,7 +139,7 @@ The required columns are:
 
 These records are passed to the task-processing stage.
 
-![Fetch Tasks from Google Sheets](09-Fetch-Tasks-f%20rom-GoogleSheets.png)
+![Fetch Tasks from Google Sheets](09-Fetch-Tasks-from-Google520Sheets.png)
 
 ---
 
@@ -270,9 +270,7 @@ The final email provides a consolidated overview of:
 The final briefing email is displayed in three parts below.
 
 ![Daily Briefing Email - Part 1](03-Daily-Briefing-Email-Notification-Part-1.png)
-
 ![Daily Briefing Email - Part 2](04-Daily-Briefing-Email-Notification-Part-2.png)
-
 ![Daily Briefing Email - Part 3](05-Daily-Briefing-Email-Notification-Part-3.png)
 
 The purpose is to provide the user with important daily information in one email instead of manually checking multiple applications.
@@ -587,7 +585,7 @@ These are potential improvements and are not claimed as implemented features.
 
 For more detailed technical information, configuration notes, and implementation details, refer to:
 
-[**Daily AI Briefing Automation Technical Documentation (PDF)**](10.%20Daily%20AI%20Briefing%20Automation%20Technical%20Documentation.pdf)
+[**Daily AI Briefing Automation Technical Documentation (PDF)**](10-Daily%20AI%20Briefing%20Automation%20Technical%20Documentation.pdf)
 
 ---
 
