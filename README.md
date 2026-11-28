@@ -12,7 +12,7 @@ The objective is to reduce repetitive manual checking across multiple applicatio
 
 Watch the 3 to 4 minutes video demonstration of the Daily AI Briefing Automation:
 
-[**Watch the Project Demonstration on YouTube**](https://youtu.be/mMQBsXZL-9I)
+[**Watch the Project Demonstration on YouTube**](https://youtu.be/mMQBsXZL-9I) - 
  (NOTE: Execution starts at 2:55)
 
 The demonstration covers the workflow architecture, data collection, email filtering, JavaScript processing, AI-powered summarization, final briefing generation, and email delivery.
@@ -39,6 +39,8 @@ The workflow is configured to run daily at 8:45 AM (Asia/Karachi) once activated
 
 A separate error-notification workflow is also included.
 
+---
+
 ## 2. Tools and Technologies
 
 | Technology | Purpose |
@@ -62,7 +64,7 @@ The main workflow consists of three data collection branches that eventually com
 
 **Step 1 — Schedule Trigger**
 
-Initiates the workflow automatically every day at 8:45 AM Pakistan time.
+Initiates the workflow automatically every day at 8:45 AM Pakistan time once the workflow has been activated in n8n.
 
 **Step 2 — Data Collection**
 
@@ -356,7 +358,7 @@ No separate sample CSV file is required.
 
 ---
 
-## Workflow JSON Files
+## 12. Workflow JSON Files
 
 The complete n8n workflows are available in this repository as sanitized JSON files. You can download them and import them directly into your n8n instance.
 
@@ -371,8 +373,9 @@ The complete n8n workflows are available in this repository as sanitized JSON fi
 - Update the required configuration values, including the Google Sheets document and email recipient.
 - The Error Workflow must be configured and associated with the Main Workflow in n8n to enable error notifications.
 
+---
 
-## 12. Setup and Configuration
+## 13. Setup and Configuration
 
 Follow these instructions to reproduce the automation in your own n8n environment.
 
@@ -536,7 +539,7 @@ Once the configuration and manual execution have been verified:
 
 ---
 
-## 13. Testing Scenarios
+## 14. Testing Scenarios
 
 The following scenarios can be used to validate the workflow.
 
@@ -557,7 +560,7 @@ For error-notification testing, perform a controlled failure after configuring a
 
 ---
 
-## 14. Limitations and Considerations
+## 15. Limitations and Considerations
 
 - **Email Filtering:** The filter checks email subjects only. Relevant emails without matching keywords may be missed.
 - **Email Summarization:** The AI summarizer receives email subjects and snippets, not complete email bodies.
@@ -572,7 +575,7 @@ For error-notification testing, perform a controlled failure after configuring a
 
 ---
 
-## 15. Privacy and Security
+## 16. Privacy and Security
 
 This project works with user-authorized Google accounts.
 
@@ -589,7 +592,7 @@ The workflow JSON files in this repository should be sanitized before publicatio
 
 ---
 
-## 16. Future Improvements
+## 17. Future Improvements
 
 Potential future enhancements include:
 
@@ -605,7 +608,7 @@ These are potential improvements and are not claimed as implemented features.
 
 ---
 
-## 17. Technical Documentation
+## 18. Technical Documentation
 
 For more detailed technical information, configuration notes, and implementation details, refer to:
 
@@ -613,11 +616,11 @@ For more detailed technical information, configuration notes, and implementation
 
 ---
 
-## 18. Author
+## 19. Author
 
-**Safi Khan**
+**Safi UR Rehman**
 
-Management Sciences Student | AI & Workflow Automation
+Management Sciences Student at GIKI | AI & Workflow Automation
 
 GitHub: [SafiKhan934](https://github.com/SafiKhan934)
 
