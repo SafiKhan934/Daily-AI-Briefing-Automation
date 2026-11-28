@@ -139,7 +139,7 @@ The required columns are:
 
 These records are passed to the task-processing stage.
 
-![Fetch Tasks from Google Sheets](09-Fetch-Tasks-from-Google520Sheets.png)
+![Fetch Tasks from Google Sheets](09-Fetch-Tasks-from-Google%20Sheets.png)
 
 ---
 
