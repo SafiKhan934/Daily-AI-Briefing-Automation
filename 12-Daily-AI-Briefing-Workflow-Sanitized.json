@@ -1,0 +1,592 @@
+{
+  "name": "Daily AI Briefing Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {
+              "fieldToAggregate": "summary"
+            },
+            {
+              "fieldToAggregate": "start"
+            },
+            {
+              "fieldToAggregate": "end"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        -1264,
+        -544
+      ],
+      "id": "5a9feb85-a7b2-4f51-b522-15acad13edef",
+      "name": "Events Aggregate"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "c7177e76-b1a4-4319-b32b-e2faf0cfcce6",
+              "leftValue": "={{ $json.Subject.toLowerCase() }}",
+              "rightValue": "internship",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "1672159d-c8a4-4057-974c-d29929fc6fc7",
+              "leftValue": "={{ $json.Subject.toLowerCase() }}",
+              "rightValue": "scholarship",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "057a846d-4612-4038-82e7-5e5430d82699",
+              "leftValue": "={{ $json.Subject.toLowerCase() }}",
+              "rightValue": "loan",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "b382d2ba-2adf-45e4-b9b6-32bac1c71343",
+              "leftValue": "={{ $json.Subject.toLowerCase() }}",
+              "rightValue": "financial aid",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        -1440,
+        -352
+      ],
+      "id": "1ca196bc-1a74-483a-affd-4008e29b4433",
+      "name": "Funding Filter"
+    },
+    {
+      "parameters": {
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {
+              "fieldToAggregate": "From"
+            },
+            {
+              "fieldToAggregate": "Subject"
+            },
+            {
+              "fieldToAggregate": "snippet"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        -1232,
+        -352
+      ],
+      "id": "fe941013-88f6-4a05-ac4d-aa72acd5fc24",
+      "name": "Emails Aggregate"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": "https://docs.google.com/spreadsheets/d/REPLACE_WITH_YOUR_SHEET_ID/edit?gid=0#gid=0",
+          "__regex": "https:\\/\\/(?:drive|docs)\\.google\\.com(?:\\/.*|)\\/d\\/([0-9a-zA-Z\\-_]+)(?:\\/.*|)"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "url",
+          "value": "https://docs.google.com/spreadsheets/d/REPLACE_WITH_YOUR_SHEET_ID/edit?gid=0#gid=0",
+          "__regex": "https:\\/\\/docs\\.google\\.com\\/spreadsheets\\/d\\/[0-9a-zA-Z\\-_]+.*\\#gid=([0-9]+)"
+        },
+        "filtersUI": {
+          "values": []
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1456,
+        -160
+      ],
+      "id": "7d2d97d0-e722-4e15-9b6e-dd460971c183",
+      "name": "Fetch Taaks",
+      "executeOnce": false,
+      "retryOnFail": true
+    },
+    {
+      "parameters": {
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {
+              "fieldToAggregate": "Task"
+            },
+            {
+              "fieldToAggregate": "Due Date"
+            },
+            {
+              "fieldToAggregate": "Priority"
+            },
+            {
+              "fieldToAggregate": "Status"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        -1200,
+        -160
+      ],
+      "id": "5594e4ea-b7a6-40a9-967b-4a368df569c2",
+      "name": "Tasks Aggregate"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        -960,
+        -464
+      ],
+      "id": "a6b8dd61-c29e-4e29-b06e-5e42eab93ae5",
+      "name": "Merge Events & Emails"
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst data = $input.first().json;\n\n// Current date in Pakistan\nconst currentDate = new Intl.DateTimeFormat(\"en-CA\", {\n  timeZone: \"Asia/Karachi\",\n  year: \"numeric\",\n  month: \"2-digit\",\n  day: \"2-digit\"\n}).format(new Date());\n\n// Helper functions\nconst getDate = (value) => {\n  if (!value) return \"\";\n  if (typeof value === \"string\") return value;\n  return value.date || value.dateTime || \"\";\n};\n\nconst addDays = (date, days) => {\n  const d = new Date(`${date}T12:00:00Z`);\n  d.setUTCDate(d.getUTCDate() + days);\n  return d.toISOString().slice(0, 10);\n};\n\nconst tomorrow = addDays(currentDate, 1);\n\n// -------------------------\n// CALENDAR EVENTS\n// -------------------------\n\nconst events = (data.summary || []).map((title, i) => ({\n  title,\n  start: getDate(data.start?.[i]),\n  end: getDate(data.end?.[i])\n}));\n\nconst todaysEvents = events.filter(\n  e => e.start === currentDate\n);\n\nconst upcomingEvents = events.filter(\n  e => e.start > currentDate\n);\n\n// -------------------------\n// EMAILS\n// -------------------------\n\nconst emails = (data.Subject || []).map((subject, i) => ({\n  subject: String(subject || \"\"),\n  snippet: String(data.snippet?.[i] || \"\")\n}));\n\n// Separate email-only input for the LLM\nconst emailInput = JSON.stringify(emails, null, 2);\n\n// -------------------------\n// TASKS\n// -------------------------\n\nconst tasks = (data.Task || []).map((task, i) => ({\n  task,\n  dueDate: data[\"Due Date\"]?.[i] || \"\",\n  priority: data.Priority?.[i] || \"\",\n  status: data.Status?.[i] || \"\"\n}));\n\nconst unfinishedTasks = tasks.filter(\n  t => [\"Pending\", \"In Progress\"].includes(\n    (t.status || \"\").trim()\n  )\n);\n\nconst overdueTasks = unfinishedTasks.filter(\n  t => t.dueDate && t.dueDate < currentDate\n);\n\nconst dueTodayTasks = unfinishedTasks.filter(\n  t => t.dueDate === currentDate\n);\n\nconst dueTomorrowTasks = unfinishedTasks.filter(\n  t => t.dueDate === tomorrow\n);\n\nconst upcomingTasks = unfinishedTasks.filter(\n  t => t.dueDate > tomorrow\n);\n\n\n\n\n\n // -------------------------\n // TOP PRIORITY\n // -------------------------\n\nconst priorityRank = {\n  High: 3,\n  Medium: 2,\n  Low: 1\n};\n\n// Original logic: highest-priority unfinished task\nconst highestPriorityTask = [...unfinishedTasks].sort((a, b) => {\n\n  const priorityDifference =\n    (priorityRank[b.priority] || 0) -\n    (priorityRank[a.priority] || 0);\n\n  if (priorityDifference !== 0) {\n    return priorityDifference;\n  }\n\n  return a.dueDate.localeCompare(b.dueDate);\n\n})[0] || null;\n\n// New rule: include every unfinished task due today\nconst todayPriorityTasks = unfinishedTasks.filter(\n  t => t.dueDate === currentDate\n);\n\n// Combine both rules without duplicate tasks\nconst topPriority = [\n  ...new Map(\n    [\n      ...todayPriorityTasks,\n      ...(highestPriorityTask ? [highestPriorityTask] : [])\n    ].map(task => [task.task, task])\n  ).values()\n];\n\n\n\n// -------------------------\n// FINAL OUTPUT\n// -------------------------\n\nreturn [{\n  json: {\n    currentDate,\n    timezone: \"Asia/Karachi\",\n\n    // Email-only data for Summarization Chain\n    emailInput,\n    emails,\n\n    // Calendar\n    todaysEvents,\n    upcomingEvents,\n\n    // Tasks\n    overdueTasks,\n    dueTodayTasks,\n    dueTomorrowTasks,\n    upcomingTasks,\n\n    // Priority\n    topPriority,\n\n    // Task statistics\n    taskCounts: {\n      total: tasks.length,\n      completed: tasks.filter(t => t.status === \"Done\").length,\n      unfinished: unfinishedTasks.length,\n      overdue: overdueTasks.length\n    }\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -464,
+        -336
+      ],
+      "id": "cfaa956d-397f-4f9d-ab18-c704370cfd01",
+      "name": "Prepare Briefing "
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=\n{{ \n\"ROLE: You are an email summarization assistant.\\n\\n\" +\n\"EMAIL DATA:\\n\" + $json.emailInput + \"\\n\\n\" +\n\"INSTRUCTIONS:\\n\" +\n\"1. Read the email data provided above.\\n\" +\n\"2. Process every email exactly once.\\n\" +\n\"3. Generate exactly one bullet point for each email.\\n\" +\n\"4. Copy the subject exactly as provided.\\n\" +\n\"5. Use only the information available in that email's snippet.\\n\" +\n\"6. Never invent, duplicate, combine, or split emails.\\n\" +\n\"7. Never generate additional emails.\\n\" +\n\"8. Do not include calendar events, tasks, or unrelated information.\\n\" +\n\"9. If a snippet is incomplete, state that it is incomplete. Do not guess its meaning.\\n\\n\" +\n\"OUTPUT FORMAT:\\n\" +\n\"- Exact Subject: Short factual summary.\\n\\n\" +\n\"Return only the bullet points. The number of bullet points must equal the number of emails in the input.\\n\" +\n\"If there are no emails, return: No important emails found.\"\n}}\n",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        -144,
+        -336
+      ],
+      "id": "a739bf7a-393a-4002-9f0e-aa30441f80c7",
+      "name": "Email Summarizer"
+    },
+    {
+      "parameters": {
+        "sendTo": "your-email@example.com",
+        "subject": "Daily Briefing ",
+        "message": "=\n{{ (() => {\n  const data = $json;\n  const message = String(data.message || \"\");\n\n  const escapeHtml = (value) => String(value)\n    .replace(/&/g, \"&amp;\")\n    .replace(/</g, \"&lt;\")\n    .replace(/>/g, \"&gt;\")\n    .replace(/\"/g, \"&quot;\");\n\n  const bold = (value) =>\n    escapeHtml(value).replace(/\\*(.*?)\\*/g, \"<strong>$1</strong>\");\n\n  const lines = message.split(\"\\n\");\n  let content = \"\";\n  let inList = false;\n\n  const closeList = () => {\n    if (inList) {\n      content += \"</ul>\";\n      inList = false;\n    }\n  };\n\n  for (const originalLine of lines) {\n    const line = originalLine.trim();\n\n    if (!line) {\n      closeList();\n      continue;\n    }\n\n    // Main section headings\n    if (/^[☀️📅📧🚨✅🎯]/u.test(line) && line.includes(\"*\")) {\n      closeList();\n\n      content += `\n        <h2 style=\"\n          font-size:16px;\n          line-height:1.4;\n          color:#1f2937;\n          margin:25px 0 12px;\n          padding-bottom:9px;\n          border-bottom:1px solid #e5e7eb;\n          overflow-wrap:anywhere;\n        \">${bold(line)}</h2>`;\n      continue;\n    }\n\n    // Subheadings\n    if (/^\\*.*\\*$/.test(line)) {\n      closeList();\n\n      content += `\n        <h3 style=\"\n          font-size:14px;\n          line-height:1.4;\n          color:#475569;\n          margin:16px 0 8px;\n        \">${bold(line)}</h3>`;\n      continue;\n    }\n\n    // Bullet points\n    if (line.startsWith(\"- \")) {\n      if (!inList) {\n        content += `\n          <ul style=\"\n            padding-left:20px;\n            margin:8px 0 14px;\n            color:#374151;\n          \">`;\n        inList = true;\n      }\n\n      content += `\n        <li style=\"\n          margin-bottom:9px;\n          line-height:1.6;\n          font-size:14px;\n          overflow-wrap:anywhere;\n          word-break:break-word;\n        \">${bold(line.substring(2))}</li>`;\n      continue;\n    }\n\n    closeList();\n\n    content += `\n      <p style=\"\n        font-size:14px;\n        line-height:1.7;\n        color:#374151;\n        margin:8px 0;\n        overflow-wrap:anywhere;\n        word-break:break-word;\n      \">${bold(line)}</p>`;\n  }\n\n  closeList();\n\n  const counts = data.taskCounts || {};\n  const date = escapeHtml(data.currentDate || \"\");\n\n  const total = Number(counts.total || 0);\n  const completed = Number(counts.completed || 0);\n  const overdue = Number(counts.overdue || 0);\n\n  return `\n  <div style=\"\n    margin:0;\n    padding:12px 6px;\n    background:#f3f4f6;\n    font-family:Arial,Helvetica,sans-serif;\n    width:100%;\n    box-sizing:border-box;\n  \">\n\n    <div style=\"\n      width:100%;\n      max-width:650px;\n      margin:0 auto;\n      background:#ffffff;\n      border:1px solid #e5e7eb;\n      border-radius:12px;\n      overflow:hidden;\n      box-sizing:border-box;\n    \">\n\n      <!-- HEADER -->\n      <div style=\"\n        background:#172554;\n        padding:24px 16px;\n        color:#ffffff;\n        box-sizing:border-box;\n      \">\n\n        <div style=\"\n          font-size:11px;\n          letter-spacing:1.3px;\n          color:#bfdbfe;\n          text-transform:uppercase;\n        \">Your Personal Briefing</div>\n\n        <h1 style=\"\n          font-size:24px;\n          line-height:1.3;\n          margin:10px 0 6px;\n          color:#ffffff;\n          overflow-wrap:anywhere;\n        \">☀️ Daily Summary</h1>\n\n        <p style=\"\n          margin:0;\n          font-size:13px;\n          line-height:1.5;\n          color:#dbeafe;\n        \">${date} · Asia/Karachi</p>\n\n      </div>\n\n      <!-- TASK STATISTICS -->\n      <div style=\"\n        display:flex;\n        flex-wrap:wrap;\n        gap:8px;\n        padding:14px 12px;\n        background:#f8fafc;\n        border-bottom:1px solid #e5e7eb;\n        box-sizing:border-box;\n      \">\n\n        <div style=\"\n          flex:1 1 90px;\n          min-width:0;\n          padding:10px;\n          background:#ffffff;\n          border:1px solid #e5e7eb;\n          border-radius:8px;\n          box-sizing:border-box;\n        \">\n          <div style=\"font-size:10px;color:#64748b;\">TOTAL TASKS</div>\n          <div style=\"font-size:22px;font-weight:bold;color:#1e293b;\">${total}</div>\n        </div>\n\n        <div style=\"\n          flex:1 1 90px;\n          min-width:0;\n          padding:10px;\n          background:#ffffff;\n          border:1px solid #e5e7eb;\n          border-radius:8px;\n          box-sizing:border-box;\n        \">\n          <div style=\"font-size:10px;color:#64748b;\">COMPLETED</div>\n          <div style=\"font-size:22px;font-weight:bold;color:#15803d;\">${completed}</div>\n        </div>\n\n        <div style=\"\n          flex:1 1 90px;\n          min-width:0;\n          padding:10px;\n          background:#ffffff;\n          border:1px solid #e5e7eb;\n          border-radius:8px;\n          box-sizing:border-box;\n        \">\n          <div style=\"font-size:10px;color:#64748b;\">OVERDUE</div>\n          <div style=\"font-size:22px;font-weight:bold;color:#dc2626;\">${overdue}</div>\n        </div>\n\n      </div>\n\n      <!-- MAIN CONTENT -->\n      <div style=\"\n        padding:8px 16px 26px;\n        box-sizing:border-box;\n        width:100%;\n        overflow-wrap:anywhere;\n      \">\n        ${content}\n      </div>\n\n      <!-- FOOTER -->\n      <div style=\"\n        padding:16px 12px;\n        text-align:center;\n        background:#f8fafc;\n        border-top:1px solid #e5e7eb;\n        color:#64748b;\n        font-size:11px;\n        line-height:1.6;\n        box-sizing:border-box;\n        overflow-wrap:anywhere;\n      \">\n        Automatically generated by your Daily AI Briefing Automation.\n      </div>\n\n    </div>\n  </div>`;\n})() }}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        704,
+        -336
+      ],
+      "id": "8b77ee01-0ae7-4355-84e8-297b2971f8dc",
+      "name": "Send Summary"
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst prepared = $(\"Prepare Briefing \").first().json;\nconst aiOutput = $input.first().json;\n\nconst emailSummary =\n  aiOutput.output?.text ??\n  aiOutput.text ??\n  \"No important emails found.\";\n\n// -------------------------\n// FORMATTING FUNCTIONS\n// -------------------------\n\nconst formatTask = (task) =>\n  `- ${task.task} | Priority: ${task.priority} | Due: ${task.dueDate} | Status: ${task.status}`;\n\nconst formatEvents = (events) =>\n  events.length\n    ? events.map(event =>\n        `- ${event.title}: ${event.start} to ${event.end}`\n      ).join(\"\\n\")\n    : \"No events scheduled.\";\n\nconst formatTasks = (tasks) =>\n  tasks.length\n    ? tasks.map(formatTask).join(\"\\n\")\n    : \"No tasks.\";\n\n// -------------------------\n// TASK SECTIONS\n// -------------------------\n\nconst overdueSection = formatTasks(prepared.overdueTasks);\nconst todaySection = formatTasks(prepared.dueTodayTasks);\nconst tomorrowSection = formatTasks(prepared.dueTomorrowTasks);\nconst upcomingSection = formatTasks(prepared.upcomingTasks);\n\n// -------------------------\n// TOP PRIORITY\n// -------------------------\n\nconst top = prepared.topPriority || [];\n\nconst topPriorityText = top.length\n  ? top.map(task => {\n      let reason = \"\";\n\n      if (task.dueDate === prepared.currentDate) {\n        reason = \"Reason: This task is due today.\";\n      } else if (task.dueDate < prepared.currentDate) {\n        reason = \"Reason: This task is overdue and needs attention.\";\n      } else {\n        reason = \"Reason: This is the highest-priority unfinished task.\";\n      }\n\n      return `${formatTask(task)}\\n${reason}`;\n    }).join(\"\\n\\n\")\n  : \"No pending tasks.\";\n\n// -------------------------\n// FINAL DAILY BRIEFING\n// -------------------------\n\nconst message = `☀️ *Daily Summary*\n\n📅 *Today's Calendar*\n${formatEvents(prepared.todaysEvents)}\n\n📅 *Upcoming Events*\n${prepared.upcomingEvents.length\n  ? formatEvents(prepared.upcomingEvents)\n  : \"No upcoming events.\"}\n\n📧 *Important Emails*\n${emailSummary.trim()}\n\n🚨 *Overdue Tasks*\n${overdueSection}\n\n✅ *Pending Tasks*\n\n*Due Today*\n${todaySection}\n\n*Due Tomorrow*\n${tomorrowSection}\n\n*Upcoming*\n${upcomingSection}\n\n🎯 *Top Priority*\n${topPriorityText}`;\n\nreturn [{\n  json: {\n    message,\n    taskCounts: prepared.taskCounts,\n    currentDate: prepared.currentDate\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        336,
+        -336
+      ],
+      "id": "0eff1610-8f1c-4e14-bc97-87002a549bbc",
+      "name": "Build Summary"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "calendar": {
+          "__rl": true,
+          "value": "primary",
+          "mode": "id"
+        },
+        "limit": 7,
+        "timeMax": "={{ $now.plus({ month: 1 }) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.3,
+      "position": [
+        -1520,
+        -544
+      ],
+      "id": "5525effc-e7f3-4d86-bc54-3a1bd8b74bef",
+      "name": "Get Events"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "limit": 10,
+        "filters": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -1664,
+        -352
+      ],
+      "id": "cfe61dcc-b581-44ae-9a8c-2f24b5654cb6",
+      "name": "Get Emails",
+      "executeOnce": false,
+      "retryOnFail": true
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        -752,
+        -336
+      ],
+      "id": "dd6c22ba-af3b-45e5-b29e-5c21c06fecce",
+      "name": "Merge All Data"
+    },
+    {
+      "parameters": {
+        "content": "# DATA COLLECTION & AGGREGATION\n\n# - Fetch calendar events, important emails, and tasks from Google Sheets.\n# - Filter relevant funding-related emails.\n# - Aggregate data from each source.\n# - Merge all collected data into one unified dataset for further processing.",
+        "height": 448,
+        "width": 1456,
+        "color": "#344650"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2032,
+        -1072
+      ],
+      "id": "4ebc6c10-cba1-44e7-91de-2348b9bf8bad",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "# PRE-LLM PROCESSING\n# - Organize collected data.\n# - Identify overdue and pending tasks.\n# - Determine top priorities.\n# - Prepare email data for AI",
+        "height": 448,
+        "width": 288,
+        "color": "#2E5E76"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -576,
+        -1072
+      ],
+      "id": "6892cd97-285b-42f5-a52a-35f5f99d7d0e",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "# AI EMAIL ANALYSIS\n\n# Use Gemini to analyze and summarize important funding-related emails",
+        "height": 448,
+        "width": 448,
+        "color": "#34759D"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -288,
+        -1072
+      ],
+      "id": "4f05a41c-a046-4870-b0d9-c3f4800221ed",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "# POST-LLM PROCESSING\n\n# Combine prepared data with AI-generated email summaries to build the final daily briefing.",
+        "height": 448,
+        "width": 384,
+        "color": "#244852"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        160,
+        -1072
+      ],
+      "id": "0d2c633b-3afb-49b0-b380-868708437f92",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "# BRIEFING DELIVERY\n\n# Format and deliver the daily briefing through Gmail and WhatsApp.",
+        "height": 448,
+        "width": 384,
+        "color": "#397184"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        544,
+        -1072
+      ],
+      "id": "02e8be43-c87f-4e72-bbbb-2c4c3338c8a6",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        -16,
+        -96
+      ],
+      "id": "ad2b8e60-a31a-4d58-8369-fe7eb576185e",
+      "name": "Google Gemini Chat Model"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 8,
+              "triggerAtMinute": 45
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -2080,
+        -352
+      ],
+      "id": "88646f7b-da21-4a21-b1b8-a885eec4380d",
+      "name": "Schedule Trigger"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Events Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Merge Events & Emails",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Funding Filter": {
+      "main": [
+        [
+          {
+            "node": "Emails Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Emails Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Merge Events & Emails",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Fetch Taaks": {
+      "main": [
+        [
+          {
+            "node": "Tasks Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tasks Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Merge All Data",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge Events & Emails": {
+      "main": [
+        [
+          {
+            "node": "Merge All Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Briefing ": {
+      "main": [
+        [
+          {
+            "node": "Email Summarizer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email Summarizer": {
+      "main": [
+        [
+          {
+            "node": "Build Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Summary": {
+      "main": [
+        [
+          {
+            "node": "Send Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Events": {
+      "main": [
+        [
+          {
+            "node": "Events Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Emails": {
+      "main": [
+        [
+          {
+            "node": "Funding Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge All Data": {
+      "main": [
+        [
+          {
+            "node": "Prepare Briefing ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Email Summarizer",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get Events",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get Emails",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch Taaks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "timezone": "Asia/Karachi",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "nodeGroups": [],
+  "tags": []
+}
