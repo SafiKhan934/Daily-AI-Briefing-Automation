@@ -1,4 +1,5 @@
 # Daily AI Briefing Automation
+
 ### AI-Powered Daily Briefing | n8n · AI Integration (Google Gemini) · JavaScript
 
 An AI-powered workflow automation that collects daily calendar events, important emails, and pending tasks from Google Calendar, Gmail, and Google Sheets. It processes the information using JavaScript and Google Gemini and delivers a structured daily briefing through Gmail.
@@ -9,9 +10,9 @@ The objective is to reduce repetitive manual checking across multiple applicatio
 
 ## Project Demonstration
 
-**Watch the 3 to 4 minutes project demonstration:**
+Watch the 2-minute video demonstration of the Daily AI Briefing Automation:
 
-[Daily AI Briefing Automation — Demo Video](Demo/Daily-AI-Briefing-Automation-Demo.mp4)
+[**Watch Daily AI Briefing Automation Demo on YouTube**](https://youtu.be/mMQBsXZL-9I)
 
 The demonstration covers the workflow architecture, data collection, email filtering, JavaScript processing, AI-powered summarization, final briefing generation, and email delivery.
 
@@ -45,7 +46,7 @@ A separate error-notification workflow is also included.
 | Google Calendar | Calendar event retrieval |
 | Gmail | Email retrieval and briefing delivery |
 | Google Sheets | Task data source |
-| Google Gemini | AI-powered email summarization |
+| AI Integration (Google Gemini) | AI-powered email summarization |
 | JavaScript | Data processing and briefing generation |
 
 ---
@@ -54,7 +55,7 @@ A separate error-notification workflow is also included.
 
 The main workflow consists of three data collection branches that eventually combine into one processing pipeline.
 
-![Complete n8n Workflow](Screenshots/screenshot-01.png)
+![Complete n8n Workflow](01-Daily-Briefing-Workflow-Overview.png)
 
 ### Workflow Execution Sequence
 
@@ -121,11 +122,9 @@ The Get Emails node retrieves a maximum of 10 emails.
 
 The Funding Filter checks the subject field for the configured keywords.
 
-![Email Filtering Configuration](Screenshots/screenshot-02.png)
+**Important:** Filtering is based on email subjects, not the complete email body.
 
 The matching emails are passed to the next processing stage.
-
-**Important:** Filtering is based on email subjects, not the complete email body.
 
 ### Google Sheets
 
@@ -140,13 +139,13 @@ The required columns are:
 
 These records are passed to the task-processing stage.
 
+![Fetch Tasks from Google Sheets](09-Fetch-Tasks-from-Google-Sheets.png)
+
 ---
 
 ## 5. Prepare Briefing — JavaScript Code Node
 
 The Prepare Briefing node performs the core data-processing operations.
-
-![Prepare Briefing Code Node](Screenshots/screenshot-03.png)
 
 Its responsibilities include:
 
@@ -210,7 +209,7 @@ The node prepares structured information for the subsequent stages.
 
 The Email Summarizer node uses Google Gemini to summarize the filtered email information.
 
-![Email Summarizer and Gemini Configuration](Screenshots/screenshot-04.png)
+![AI Summary Generation LLM Node](07-AI-Summary-Generation-LLM-Node.png)
 
 The summarization instructions are designed to:
 
@@ -231,7 +230,7 @@ The summarization instructions are designed to:
 
 The Build Summary node converts the processed information into the final structured briefing.
 
-![Build Summary Code Node](Screenshots/screenshot-05.png)
+![Build Daily Briefing Summary Code Node](08-Build-Daily-Briefing-Summary-Code-Node.png)
 
 It organizes the information into the following sections:
 
@@ -254,8 +253,6 @@ This node makes the collected information easier to read and act upon by arrangi
 
 The Send Summary node delivers the generated briefing through Gmail.
 
-![Send Summary Node Configuration](Screenshots/screenshot-06.png)
-
 ### What Does the Final Briefing Contain?
 
 The final email provides a consolidated overview of:
@@ -270,23 +267,39 @@ The final email provides a consolidated overview of:
 
 ### Example of the Final Output
 
-![Final Daily Briefing Email](Screenshots/screenshot-07.png)
+The final briefing email is displayed in three parts below.
+
+![Daily Briefing Email - Part 1](03-Daily-Briefing-Email-Notification-Part-1.png)
+
+![Daily Briefing Email - Part 2](04-Daily-Briefing-Email-Notification-Part-2.png)
+
+![Daily Briefing Email - Part 3](05-Daily-Briefing-Email-Notification-Part-3.png)
 
 The purpose is to provide the user with important daily information in one email instead of manually checking multiple applications.
 
 ---
 
-## 9. Error-Notification Workflow
+## 9. Workflow Execution
+
+The following screenshot demonstrates a successful workflow execution.
+
+![Successful Workflow Execution](02-Successful-Workflow-Execution.png)
+
+---
+
+## 10. Error-Notification Workflow
 
 A separate workflow is provided for error notifications.
-
-![Error Notification Workflow](Screenshots/screenshot-08.png)
 
 Its basic structure is:
 
 **Error Trigger → Send Error Notification**
 
 The workflow is designed to send an email notification when an associated workflow execution fails.
+
+### Error Notification Example
+
+![Error Notification Email](06-Error-Notification-Email.png)
 
 ### How to Configure It
 
@@ -302,16 +315,16 @@ The workflow is designed to send an email notification when an associated workfl
 
 ---
 
-## 10. Repository Contents
+## 11. Repository Contents
 
-The repository contains:
+The repository contains the following project resources:
 
 | Resource | Description |
 |---|---|
-| `daily-ai-briefing.json` | Main automation workflow |
-| `error-notification.json` | Error-notification workflow |
+| `11.Daily-AI-Briefing-Workflow-Sanitized.json` | Main automation workflow |
+| `12. Main-Automations-Error-Workflow-Sanitized.json` | Error-notification workflow |
 | `Screenshots/` | Nine project screenshots |
-| `Demo/` | Two-minute demonstration video |
+| `Demo/` | Demonstration video |
 | `Documentation/` | Technical documentation PDF |
 | `README.md` | Project documentation and setup guide |
 
@@ -337,7 +350,7 @@ No separate sample CSV file is required.
 
 ---
 
-## 11. Setup and Configuration
+## 12. Setup and Configuration
 
 Follow these instructions to reproduce the automation in your own n8n environment.
 
@@ -352,7 +365,7 @@ Before starting, you need:
 
 ### Step 1 — Import the Main Workflow
 
-1. Download `daily-ai-briefing.json` from the Workflows folder.
+1. Download `11.Daily-AI-Briefing-Workflow-Sanitized.json` from the Workflows folder.
 2. Open n8n.
 3. Navigate to the workflows section.
 4. Choose Import from File.
@@ -384,11 +397,11 @@ Create a Google Spreadsheet with these exact column headings:
 
 | Task | Due Date | Priority | Status |
 |---|---|---|---|
-| Complete project documentation | 2026-12-05 | High | Pending |
-| Review upcoming deadlines | 2026-12-06 | Medium | In Progress |
-| Prepare weekly report | 2026-12-07 | Low | Done |
+| Complete project documentation | YYYY-MM-DD | High | Pending |
+| Review upcoming deadlines | YYYY-MM-DD | Medium | In Progress |
+| Prepare weekly report | YYYY-MM-DD | Low | Done |
 
-The records above are fictional examples for testing.
+The records above are fictional examples for testing. Replace the dates with suitable test dates.
 
 Now:
 
@@ -396,7 +409,7 @@ Now:
 2. Configure your Google Sheets OAuth2 credentials.
 3. Replace the spreadsheet ID placeholder:
 
-   `REPLACE_WITH_YOUR_SHEET_ID`
+`REPLACE_WITH_YOUR_SHEET_ID`
 
 4. Select the correct spreadsheet and sheet.
 5. Confirm the column mappings.
@@ -426,7 +439,7 @@ Never publish your API key or include it in the repository.
 2. Configure your Gmail credentials.
 3. Replace the recipient placeholder:
 
-   `your-email@example.com`
+`your-email@example.com`
 
 4. Enter the email address where you want to receive the briefing.
 5. Review the email subject and HTML content.
@@ -442,7 +455,7 @@ Check the Schedule Trigger and workflow timezone settings before activation.
 
 ### Step 8 — Import and Configure the Error Workflow
 
-1. Download `error-notification.json`.
+1. Download `12. Main-Automations-Error-Workflow-Sanitized.json`.
 2. Import it into n8n.
 3. Configure its Gmail credentials.
 4. Set the recipient email address.
@@ -501,7 +514,7 @@ Once the configuration and manual execution have been verified:
 
 ---
 
-## 12. Testing Scenarios
+## 13. Testing Scenarios
 
 The following scenarios can be used to validate the workflow.
 
@@ -522,7 +535,7 @@ For error-notification testing, perform a controlled failure after configuring a
 
 ---
 
-## 13. Limitations and Considerations
+## 14. Limitations and Considerations
 
 - **Email Filtering:** The filter checks email subjects only. Relevant emails without matching keywords may be missed.
 - **Email Summarization:** The AI summarizer receives email subjects and snippets, not complete email bodies.
@@ -537,7 +550,7 @@ For error-notification testing, perform a controlled failure after configuring a
 
 ---
 
-## 14. Privacy and Security
+## 15. Privacy and Security
 
 This project works with user-authorized Google accounts.
 
@@ -554,7 +567,7 @@ The workflow JSON files in this repository should be sanitized before publicatio
 
 ---
 
-## 15. Future Improvements
+## 16. Future Improvements
 
 Potential future enhancements include:
 
@@ -570,19 +583,11 @@ These are potential improvements and are not claimed as implemented features.
 
 ---
 
-## 16. Project Screenshots
-
-The repository includes nine screenshots to demonstrate the workflow and its major components.
-
-The screenshots provide visual references for the workflow architecture, data collection, processing logic, AI integration, execution, and final output.
-
----
-
 ## 17. Technical Documentation
 
 For more detailed technical information, configuration notes, and implementation details, refer to:
 
-[Technical Documentation PDF](Documentation/Technical-Documentation.pdf)
+[**Daily AI Briefing Automation Technical Documentation (PDF)**](10.%20Daily%20AI%20Briefing%20Automation%20Technical%20Documentation.pdf)
 
 ---
 
