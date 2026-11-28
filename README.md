@@ -12,7 +12,7 @@ The objective is to reduce repetitive manual checking across multiple applicatio
 
 Watch the 2-minute video demonstration of the Daily AI Briefing Automation:
 
-[**Watch Daily AI Briefing Automation Demo on YouTube**](https://youtu.be/mMQBsXZL-9I)
+[**Watch the Project Demonstration on YouTube**](https://youtu.be/mMQBsXZL-9I)
 
 The demonstration covers the workflow architecture, data collection, email filtering, JavaScript processing, AI-powered summarization, final briefing generation, and email delivery.
 
@@ -139,7 +139,7 @@ The required columns are:
 
 These records are passed to the task-processing stage.
 
-![Fetch Tasks from Google Sheets](09-Fetch-Tasks-from-Google%20Sheets.png)
+![Fetch Tasks from Google Sheets](09-Fetch-Tasks-from-Google-Sheets.png)
 
 ---
 
@@ -277,7 +277,7 @@ The purpose is to provide the user with important daily information in one email
 
 ---
 
-## 9. Workflow Execution
+## 9. Successful Workflow Execution
 
 The following screenshot demonstrates a successful workflow execution.
 
@@ -315,16 +315,23 @@ The workflow is designed to send an email notification when an associated workfl
 
 ## 11. Repository Contents
 
-The repository contains the following project resources:
+The repository contains the following 13 project files:
 
-| Resource | Description |
+| File | Description |
 |---|---|
-| `11.Daily-AI-Briefing-Workflow-Sanitized.json` | Main automation workflow |
-| `12. Main-Automations-Error-Workflow-Sanitized.json` | Error-notification workflow |
-| `Screenshots/` | Nine project screenshots |
-| `Demo/` | Demonstration video |
-| `Documentation/` | Technical documentation PDF |
-| `README.md` | Project documentation and setup guide |
+| `01-Daily-Briefing-Workflow-Overview.png` | Main workflow architecture |
+| `02-Successful-Workflow-Execution.png` | Successful execution screenshot |
+| `03-Daily-Briefing-Email-Notification-Part-1.png` | Briefing email — Part 1 |
+| `04-Daily-Briefing-Email-Notification-Part-2.png` | Briefing email — Part 2 |
+| `05-Daily-Briefing-Email-Notification-Part-3.png` | Briefing email — Part 3 |
+| `06-Error-Notification-Email.png` | Error notification email |
+| `07-AI-Summary-Generation-LLM-Node.png` | AI summarization configuration |
+| `08-Build-Daily-Briefing-Summary-Code-Node.png` | JavaScript summary generation |
+| `09-Fetch-Tasks-from-Google-Sheets.png` | Google Sheets integration |
+| `10-Daily AI Briefing Automation Technical Documentation.pdf` | Technical documentation |
+| `11-AI Daily Briefing - Demonstration & Execution.mp4` | Demonstration video |
+| `12-Daily-AI-Briefing-Workflow-Sanitized.json` | Main workflow JSON |
+| `13-Main-Automations-Error-Workflow-Sanitized.json` | Error-notification workflow JSON |
 
 ### Why Are Sample Input Files Not Included?
 
@@ -363,7 +370,7 @@ Before starting, you need:
 
 ### Step 1 — Import the Main Workflow
 
-1. Download `11.Daily-AI-Briefing-Workflow-Sanitized.json` from the Workflows folder.
+1. Download `12-Daily-AI-Briefing-Workflow-Sanitized.json` from the repository.
 2. Open n8n.
 3. Navigate to the workflows section.
 4. Choose Import from File.
@@ -453,7 +460,7 @@ Check the Schedule Trigger and workflow timezone settings before activation.
 
 ### Step 8 — Import and Configure the Error Workflow
 
-1. Download `12. Main-Automations-Error-Workflow-Sanitized.json`.
+1. Download `13-Main-Automations-Error-Workflow-Sanitized.json`.
 2. Import it into n8n.
 3. Configure its Gmail credentials.
 4. Set the recipient email address.
