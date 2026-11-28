@@ -70,7 +70,7 @@ Three branches retrieve information from different Google services:
 
 - **Get Events:** Retrieves up to 7 calendar events within the configured time window.
 - **Get Emails:** Retrieves up to 10 emails from Gmail.
-- **Fetch Taaks:** Retrieves tasks from Google Sheets, including Task, Due Date, Priority, and Status.
+- **Fetch Tasks:** Retrieves tasks from Google Sheets, including Task, Due Date, Priority, and Status.
 
 **Step 3 — Email Filtering**
 
@@ -129,7 +129,7 @@ The matching emails are passed to the next processing stage.
 
 ### Google Sheets
 
-The Fetch Taaks node retrieves task information from the configured spreadsheet.
+The Fetch Tasks node retrieves task information from the configured spreadsheet.
 
 The required columns are:
 
@@ -356,6 +356,22 @@ No separate sample CSV file is required.
 
 ---
 
+## Workflow JSON Files
+
+The complete n8n workflows are available in this repository as sanitized JSON files. You can download them and import them directly into your n8n instance.
+
+| Workflow | Description | File |
+|---|---|---|
+| Main Workflow | Collects calendar events, important emails, and tasks, processes the data, generates an AI-powered briefing, and delivers it through Gmail. | [Download Main Workflow JSON](12-Daily-AI-Briefing-Workflow-Sanitized.json) |
+| Error Workflow | Handles workflow execution errors and sends error notification emails through Gmail. | [Download Error Workflow JSON](13-Main-Automations-Error-Workflow-Sanitized.json) |
+
+**Important Notes:**
+- These JSON files are sanitized workflow templates. Your personal credentials and configuration details are not included.
+- After importing, configure your own Google Calendar, Gmail, Google Sheets, and Google Gemini credentials.
+- Update the required configuration values, including the Google Sheets document and email recipient.
+- The Error Workflow must be configured and associated with the Main Workflow in n8n to enable error notifications.
+
+
 ## 12. Setup and Configuration
 
 Follow these instructions to reproduce the automation in your own n8n environment.
@@ -411,7 +427,7 @@ The records above are fictional examples for testing. Replace the dates with sui
 
 Now:
 
-1. Open the Fetch Taaks node.
+1. Open the Fetch Tasks node.
 2. Configure your Google Sheets OAuth2 credentials.
 3. Replace the spreadsheet ID placeholder:
 
